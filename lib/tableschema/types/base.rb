@@ -30,13 +30,17 @@ module TableSchema
       private
 
       def set_format
-        if (@field[:format] || '').start_with?('fmt:')
-          @format, @format_string = *@field[:format].split(':', 2)
+        field_format = @field[:format]
+
+        if  field_format&.start_with?('fmt:')
+          @format, @format_string =  field_format.split(':', 2)
+        elsif field_format&.include?('%')
+          @format = 'fmt'
+          @format_string = field_format.gsub('%f', '%N')
         else
-          @format = @field[:format] || TableSchema::DEFAULTS[:format]
+          @format = field_format || ::TableSchema::DEFAULTS[:format]
         end
       end
-
     end
   end
 end

@@ -41,6 +41,12 @@ describe TableSchema::Types::Date do
     expect(type.cast(value)).to eq(Date.new(2014,06,10))
   end
 
+  it 'accepts formats that have no fmt: prefix' do
+    value = '10/06/2014'
+    field[:format] = '%d/%m/%Y'
+    expect(type.cast(value)).to eq(Date.new(2014,06,10))
+  end
+
   it 'assumes the first day of the month' do
     value = '2014-06'
     field[:format] = 'fmt:%Y-%m'

@@ -30,6 +30,18 @@ describe TableSchema::Types::DateTime do
     expect(type.cast(value)).to eq(DateTime.new(2006,11,21,16,30,00))
   end
 
+  it 'accepts formats that have no fmt: prefix' do
+    value = '21/11/06 16:30'
+    field[:format] = '%d/%m/%y %H:%M'
+    expect(type.cast(value)).to eq(DateTime.new(2006,11,21,16,30,00))
+  end
+
+  it 'supports the commonly used %f placeholder for fractional seconds' do
+    value = '21/11/06 16:30:03.5'
+    field[:format] = '%d/%m/%y %H:%M:%S.%f'
+    expect(type.cast(value)).to eq(DateTime.new(2006,11,21,16,30,3.5))
+  end
+
   it 'fails with a non iso datetime by default' do
     value = 'Mon 1st Jan 2014 9 am'
     expect { type.cast(value) }.to raise_error(TableSchema::InvalidDateTimeType)
