@@ -26,6 +26,11 @@ describe TableSchema::Constraints::Pattern do
         expect(constraints.validate!).to eq(true)
       end
 
+      it 'handles anchor patterns' do
+        field_attrs[:constraints][:pattern].prepend('^')
+        expect(constraints.validate!).to eq(true)
+      end
+
       it 'handles with an invalid value' do
         @value = '078-05-112A'
         expect { constraints.validate! }.to raise_error(TableSchema::ConstraintError, 'The value for the field `Name` must match the pattern')

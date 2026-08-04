@@ -38,7 +38,7 @@ module TableSchema
           @format = 'fmt'
           @format_string = field_format.gsub('%f', '%N')
         else
-          @format = field_format || ::TableSchema::DEFAULTS[:format]
+          @format = field_format || TableSchema::DEFAULTS[:format]
         end
       end
     end
