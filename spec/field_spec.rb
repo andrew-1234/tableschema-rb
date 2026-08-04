@@ -62,6 +62,15 @@ describe TableSchema::Field do
     )
   end
 
+  it 'cast_value does not raise if value is missing and not required' do
+    expect {described_class.new(@descriptor_min).cast_value(nil)}.to_not raise_error
+  end
+
+  it 'cast_value does not check constraints if value is missing and not required' do
+    field_attrs = {name: 'name', type: 'year', constraints: {required: false, maximum: 3000}}
+    expect {described_class.new(field_attrs, ['']).cast_value('')}.to_not raise_error
+  end
+
   it 'test_value returns true for valid value' do
     expect(described_class.new(@descriptor_max).test_value('30.78')).to be true
   end

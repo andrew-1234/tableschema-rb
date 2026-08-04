@@ -25,6 +25,8 @@ module TableSchema
     def cast_value(value, constraints: true)
       cast_value = cast_type(value)
       return cast_value if constraints == false
+      return cast_value if cast_value.nil? && @required == false
+
       TableSchema::Constraints.new(self, cast_value).validate!
       cast_value
     end
@@ -58,7 +60,7 @@ module TableSchema
       end
 
       def is_null?(value)
-        @missing_values.include?(value)
+        value.nil? || @missing_values.include?(value)
       end
 
   end
